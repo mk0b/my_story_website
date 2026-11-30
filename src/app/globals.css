@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Design tokens: "Eclectic Modern Minimalism" */
+@theme {
+  --color-bg: #faf9f6;
+  --color-surface: #ffffff;
+  --color-border: #e7e5e0;
+  --color-ink: #18181b;
+  --color-muted: #52525b;
+
+  /* Technical & Dev */
+  --color-plum: #5b2a86;
+  --color-plum-soft: #f1eaf8;
+  /* Leadership & Customer Impact (deepened from #C8553D for AA text contrast) */
+  --color-terracotta: #b04a34;
+  --color-terracotta-soft: #fbeae5;
+  /* Education & growth (deepened from #6B8F71 for AA text contrast) */
+  --color-sage: #4f7356;
+  --color-sage-soft: #eaf1eb;
+
+  /* Midnight navy: dark buttons + Beyond Work card; lighter steel blue for hover (white text AA) */
+  --color-navy: #1b365d;
+  --color-navy-light: #3a6ea5;
+
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-plum-soft);
+    color: var(--color-plum);
+  }
+}
