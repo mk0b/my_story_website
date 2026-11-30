@@ -1,6 +1,6 @@
-# megankatherineobrien.com
+# my_story_website
 
-Personal portfolio built with Next.js (App Router, TypeScript), Tailwind CSS v4, Framer Motion and Lucide. It is exported as a fully static site and deployed to GitHub Pages.
+Source for [www.megankatherineobrien.com](https://www.megankatherineobrien.com): a personal portfolio built with Next.js (App Router, TypeScript), Tailwind CSS v4, Framer Motion and Lucide. It is exported as a fully static site and deployed to GitHub Pages.
 
 ## Develop
 
