@@ -11,6 +11,15 @@ import Tag from "@/components/ui/Tag";
 
 const groupIcons = [Code2, Handshake];
 
+/** Most recent 4-digit year in a date label ("2022 · 2024 · 2026" -> 2026); undated items sort last. */
+function latestYear(date?: string) {
+  const years = date?.match(/\d{4}/g)?.map(Number) ?? [];
+  return years.length ? Math.max(...years) : 0;
+}
+
+/** Newest first. Array.prototype.sort is stable, so same-year items keep their order from portfolio.ts. */
+const sortedCredentials = [...credentials].sort((a, b) => latestYear(b.date) - latestYear(a.date));
+
 const interestIcons: Record<Interest["icon"], typeof Footprints> = {
   runner: Footprints,
   guitar: Guitar,
@@ -60,7 +69,7 @@ export default function Snapshot() {
               </div>
               <h3 className="mt-4 text-xl font-bold text-ink">Credentials &amp; Awards</h3>
               <ul className="mt-4 divide-y divide-border">
-                {credentials.map((c) => (
+                {sortedCredentials.map((c) => (
                   <li
                     key={c.name}
                     className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
