@@ -83,7 +83,12 @@ export interface SkillGroup {
 export interface Credential {
   name: string;
   issuer: string;
-  date: string;
+  date?: string;
+  /** Short qualifier shown after the name, e.g. a team name. */
+  detail?: string;
+  kind: "certification" | "award";
+  /** Optional image opened in a lightbox from the list item. */
+  image?: { src: string; alt: string };
 }
 
 export interface Testimonial {
@@ -403,16 +408,33 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const credentials: Credential[] = [
-  { name: "AI Foundations Master Certification", issuer: "Boot Camp Digital", date: "2026" },
-  { name: "Connect for Emerging Leaders", issuer: "Eager Labs", date: "2021 · 2023" },
-  { name: "Full Stack JavaScript Techdegree", issuer: "Treehouse", date: "2020" },
-  { name: "A.S. Computer Networking Systems, with honors", issuer: "ITT Technical Institute", date: "2011" },
+  { name: "Catalyst Club (3x Selected)", issuer: "OpenSesame", date: "2022 · 2024 · 2026", kind: "award" },
+  {
+    name: "Hackweek “Most Creative” Award",
+    detail: "Team Hidden Gems",
+    issuer: "OpenSesame",
+    date: "Jul 2021",
+    kind: "award",
+    image: {
+      src: "/images/hackweek-award.jpg",
+      alt: "Terminal-style Hackweek award card from OpenSesame with an ASCII trophy: Award, Most Creative; Team, Hidden Gems; Date, July 2021.",
+    },
+  },
+  { name: "AI Foundations Master Certification", issuer: "Boot Camp Digital", date: "2026", kind: "certification" },
+  { name: "Connect for Emerging Leaders", issuer: "Eager Labs", date: "2021 · 2023", kind: "certification" },
+  { name: "Full Stack JavaScript Techdegree", issuer: "Treehouse", date: "2020", kind: "certification" },
+  {
+    name: "A.S. Computer Networking Systems, with honors",
+    issuer: "ITT Technical Institute",
+    date: "2011",
+    kind: "certification",
+  },
 ];
 
 /** `icon` maps to a Lucide icon in the Snapshot section. */
 export interface Interest {
   label: string;
-  icon: "runner" | "guitar" | "gamer" | "animals";
+  icon: "runner" | "guitar" | "gamer" | "animals" | "baker" | "traveler";
 }
 
 export const beyondWork: Interest[] = [
@@ -420,6 +442,8 @@ export const beyondWork: Interest[] = [
   { label: "Guitar & Ukulele", icon: "guitar" },
   { label: "Gamer", icon: "gamer" },
   { label: "Animal Lover", icon: "animals" },
+  { label: "Bread Baker", icon: "baker" },
+  { label: "Traveler", icon: "traveler" },
 ];
 
 export const testimonials: Testimonial[] = [

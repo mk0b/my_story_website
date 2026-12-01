@@ -12,7 +12,7 @@ const featured = projects.filter((p) => p.featured).sort((a, b) => a.order - b.o
 
 export default function Projects() {
   return (
-    <section id="projects" className="border-t border-border bg-surface/50 py-20 sm:py-28">
+    <section id="projects" className="border-t border-border bg-surface/50 py-16 sm:py-22">
       <Container>
         <SectionHeading
           eyebrow="Projects"

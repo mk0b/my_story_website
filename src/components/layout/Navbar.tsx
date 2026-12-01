@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
@@ -13,6 +13,46 @@ const navSocials = profile.socials;
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  /** Section to scroll to once the mobile menu has finished collapsing. */
+  const pendingTarget = useRef<string | null>(null);
+  const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  /**
+   * The mobile menu lives inside the sticky header, so collapsing it shrinks the header and
+   * shifts the page. iOS Safari cancels a native anchor/smooth scroll when layout shifts mid-scroll,
+   * so we close the menu first and scroll only after the exit animation completes.
+   */
+  function scrollToPending() {
+    if (fallbackTimer.current) {
+      clearTimeout(fallbackTimer.current);
+      fallbackTimer.current = null;
+    }
+    const id = pendingTarget.current;
+    pendingTarget.current = null;
+    if (!id) return;
+    // (No body scroll lock exists on this site, so there is nothing to clear here.)
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      window.history.pushState(null, "", `#${id}`);
+    });
+  }
+
+  function handleMobileNav(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    e.preventDefault();
+    pendingTarget.current = href.replace(/^#/, "");
+    setOpen(false);
+    // Safety net in case the exit animation callback never fires (e.g. interrupted).
+    fallbackTimer.current = setTimeout(scrollToPending, 400);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (fallbackTimer.current) clearTimeout(fallbackTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -84,7 +124,7 @@ export default function Navbar() {
         </button>
       </Container>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={scrollToPending}>
         {open && (
           <motion.nav
             id="mobile-nav"
@@ -92,7 +132,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25 }}
             className="overflow-hidden border-t border-border md:hidden"
           >
             <Container className="flex flex-col gap-1 py-4">
@@ -100,7 +140,7 @@ export default function Navbar() {
                 <a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => handleMobileNav(e, l.href)}
                   className="rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-plum-soft hover:text-plum"
                 >
                   {l.label}

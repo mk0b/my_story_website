@@ -10,7 +10,7 @@ const githubUrl = profile.socials.find((s) => s.label === "GitHub")?.href ?? "ht
 
 export default function Contact() {
   return (
-    <section id="contact" className="pb-24 pt-4 sm:pb-32">
+    <section id="contact" className="pb-20 pt-2 sm:pb-24">
       <Container>
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-14 sm:px-12 sm:py-20">

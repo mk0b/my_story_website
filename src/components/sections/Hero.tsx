@@ -8,7 +8,7 @@ import SocialIcon from "@/components/ui/SocialIcon";
 
 export default function Hero() {
   return (
-    <section id="about" className="relative overflow-hidden pb-16 pt-10 sm:pb-20 sm:pt-14">
+    <section id="about" className="relative overflow-hidden pb-12 pt-8 sm:pb-16 sm:pt-12">
       <Container className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
           <Reveal>

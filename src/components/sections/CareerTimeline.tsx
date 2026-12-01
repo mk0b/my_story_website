@@ -40,7 +40,7 @@ export default function CareerTimeline() {
   );
 
   return (
-    <section id="career" className="py-20 sm:py-28">
+    <section id="career" className="py-16 sm:py-22">
       <Container>
         <SectionHeading
           eyebrow="Career"

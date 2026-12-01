@@ -1,4 +1,5 @@
-import { Award, Code2, Footprints, Gamepad2, Guitar, Handshake, PawPrint } from "lucide-react";
+import { Award, Code2, Footprints, Gamepad2, Guitar, Handshake, PawPrint, Plane, Trophy, Wheat } from "lucide-react";
+import ImageLightbox from "@/components/ui/ImageLightbox";
 import { beyondWork, credentials, skillGroups, type Interest } from "@/data/portfolio";
 import { accentClasses } from "@/lib/accent";
 import { cn } from "@/lib/cn";
@@ -15,6 +16,8 @@ const interestIcons: Record<Interest["icon"], typeof Footprints> = {
   guitar: Guitar,
   gamer: Gamepad2,
   animals: PawPrint,
+  baker: Wheat,
+  traveler: Plane,
 };
 
 export default function Snapshot() {
@@ -22,7 +25,7 @@ export default function Snapshot() {
     <section
       id="skills"
       aria-labelledby="snapshot-title"
-      className="border-t border-border bg-surface/50 py-20 sm:py-28"
+      className="border-t border-border bg-surface/50 py-16 sm:py-22"
     >
       <Container>
         <SectionHeading id="snapshot-title" eyebrow="Skills" title="Where I add value" />
@@ -55,14 +58,31 @@ export default function Snapshot() {
               <div className="inline-flex rounded-xl bg-sage-soft p-2.5">
                 <Award className="size-5 text-sage" aria-hidden />
               </div>
-              <h3 className="mt-4 text-xl font-bold text-ink">Credentials</h3>
+              <h3 className="mt-4 text-xl font-bold text-ink">Credentials &amp; Awards</h3>
               <ul className="mt-4 divide-y divide-border">
                 {credentials.map((c) => (
-                  <li key={c.name} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                    <span className="text-sm font-medium text-ink">
-                      {c.name} <span className="font-normal text-muted">· {c.issuer}</span>
+                  <li
+                    key={c.name}
+                    className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                  >
+                    <span className="flex items-start gap-2 text-sm font-medium text-ink">
+                      {c.kind === "award" && (
+                        <Trophy className="mt-0.5 size-3.5 shrink-0 text-terracotta" aria-label="Award" />
+                      )}
+                      <span>
+                        {c.name}
+                        {c.detail && <span className="font-normal text-muted"> · {c.detail}</span>}
+                        <span className="font-normal text-muted"> · {c.issuer}</span>
+                      </span>
                     </span>
-                    <span className="shrink-0 font-mono text-xs text-muted">{c.date}</span>
+                    {(c.date || c.image) && (
+                      <span className="flex shrink-0 items-center gap-2">
+                        {c.date && <span className="font-mono text-xs text-muted">{c.date}</span>}
+                        {c.image && (
+                          <ImageLightbox src={c.image.src} alt={c.image.alt} label={`View ${c.name} image`} />
+                        )}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -11,7 +11,7 @@ const accents: Accent[] = ["plum", "terracotta", "sage"];
 
 export default function Testimonials() {
   return (
-    <section aria-labelledby="kind-words" className="py-20 sm:py-28">
+    <section aria-labelledby="kind-words" className="py-16 sm:py-22">
       <Container>
         <SectionHeading id="kind-words" eyebrow="Kind words" title="What colleagues say" />
         <div className="grid gap-5 md:grid-cols-3">

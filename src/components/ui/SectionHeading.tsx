@@ -15,7 +15,7 @@ export default function SectionHeading({
   id?: string;
 }) {
   return (
-    <Reveal className={cn("mb-10 max-w-2xl sm:mb-14", className)}>
+    <Reveal className={cn("mb-8 max-w-2xl sm:mb-12", className)}>
       <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-plum">{eyebrow}</p>
       <h2 id={id} className="text-3xl font-bold text-ink sm:text-4xl">
         {title}
